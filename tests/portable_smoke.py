@@ -31,6 +31,7 @@ with sync_playwright() as p:
         context.route('http://portable.invalid/**', lambda route: route.fulfill(status=200, content_type='text/html; charset=utf-8', body=entry.read_text()))
         page.goto('http://portable.invalid/?test=1', wait_until='load')
         remote_requests.clear()
+    page.get_by_role('button', name='Тестовые режимы', exact=True).click()
     page.wait_for_function('window.__seal !== undefined')
     assert page.get_by_role('heading', name='НАСЛЕДИЕ ПЕЧАТИ').is_visible()
     page.get_by_role('button', name='Начать путь').click()
@@ -52,7 +53,7 @@ with sync_playwright() as p:
     assert page.evaluate('window.__seal.snapshot().telemetry.damageDealt') > 0
     page.keyboard.press('Escape'); page.evaluate('window.__seal.advance(.05)')
     page.get_by_role('button', name='В меню', exact=True).click()
-    page.get_by_role('button', name='Исследовать замок').click()
+    page.locator('#castle-start').click()
     page.wait_for_function('window.__castle && window.__castle.snapshot().active')
     page.keyboard.down('KeyW'); page.evaluate('window.__castle.advance(2.6)'); page.keyboard.up('KeyW')
     assert 'оружейную' in page.evaluate('window.__castle.snapshot().prompt')

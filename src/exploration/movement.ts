@@ -1,10 +1,10 @@
-import type { LocationDefinition, Point, Rect } from './types';
+import type { LocationGeometry, Point, Rect } from './types';
 
 const EPSILON = 1e-7;
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
 /** Walls, solid furniture and the NPC share exactly the same collision geometry. */
-export function getSolidRects(location: LocationDefinition): Rect[] {
+export function getSolidRects(location: LocationGeometry): Rect[] {
   const solids: Rect[] = [...location.walls, ...location.props.filter(prop => prop.solid)];
   if (location.npc) {
     const npc = location.npc, width = npc.width ?? 32, height = npc.height ?? 32;
@@ -19,7 +19,7 @@ function circleIntersectsRect(position: Point, radius: number, rect: Rect): bool
   return dx * dx + dy * dy < radius * radius - EPSILON;
 }
 
-export function canOccupy(position: Point, location: LocationDefinition, radius = 12): boolean {
+export function canOccupy(position: Point, location: LocationGeometry, radius = 12): boolean {
   if (!Number.isFinite(position.x) || !Number.isFinite(position.y)) return false;
   if (position.x < radius - EPSILON || position.y < radius - EPSILON ||
     position.x > location.width - radius + EPSILON || position.y > location.height - radius + EPSILON) return false;
@@ -52,7 +52,7 @@ function sweepAxis(position: Point, amount: number, horizontal: boolean, radius:
  * axis uses a continuous sweep rather than testing only the destination point.
  * Doors never change scenes here: their open wall gap still ends at world bounds.
  */
-export function movePlayer(position: Point, input: Point, dt: number, location: LocationDefinition, radius = 12, speed = 190): Point {
+export function movePlayer(position: Point, input: Point, dt: number, location: LocationGeometry, radius = 12, speed = 190): Point {
   const r = clamp(Number.isFinite(radius) ? radius : 12, 0.01, Math.min(location.width, location.height) / 2);
   const result = {
     x: clamp(Number.isFinite(position.x) ? position.x : location.spawn.x, r, location.width - r),

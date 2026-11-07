@@ -3,3 +3,6 @@ dist/
 artifacts/
 *.log
 .DS_Store
+
+tools/asset_inventory_raw/
+__pycache__/

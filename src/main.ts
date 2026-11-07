@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { GameScene } from './scenes/GameScene';
 import { CourtyardScene, ArmoryScene } from './exploration/CastleScene';
+import { PrologueMenu, PrologueCourtyard, PrologueArmory, PrologueGuardroom, PrologueHall, PrologueRoad } from './prologue/PrologueScene';
 import './style.css';
 
 new Phaser.Game({
@@ -14,6 +15,6 @@ new Phaser.Game({
   antialias: false,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   input: { activePointers: 4, mouse: { preventDefaultWheel: true } },
-  scene: [GameScene, CourtyardScene, ArmoryScene],
+  scene: [PrologueMenu, PrologueCourtyard, PrologueArmory, PrologueGuardroom, PrologueHall, PrologueRoad, GameScene, CourtyardScene, ArmoryScene],
   render: { transparent: false, powerPreference: 'high-performance' },
 });

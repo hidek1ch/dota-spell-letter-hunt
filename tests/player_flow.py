@@ -13,6 +13,7 @@ with sync_playwright() as p:
  page.on('pageerror',lambda error:errors.append(str(error)))
  page.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' else None)
  page.goto(URL+'/?test=1',wait_until='networkidle')
+ page.get_by_role('button',name='Тестовые режимы',exact=True).click()
  page.wait_for_function('window.__seal !== undefined')
  page.locator('#timer').select_option('demo');page.locator('#difficulty').select_option('hard')
  page.get_by_role('button',name='Начать путь').click()

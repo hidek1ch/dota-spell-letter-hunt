@@ -81,7 +81,8 @@ def wait_location(page, location):
 
 def enter_castle(page):
     page.goto(URL + '/?test=1', wait_until='networkidle')
-    page.get_by_role('button', name='Исследовать замок').click()
+    page.get_by_role('button', name='Тестовые режимы', exact=True).click()
+    page.locator('#castle-start').click()
     return wait_location(page, 'CastleCourtyard')
 
 

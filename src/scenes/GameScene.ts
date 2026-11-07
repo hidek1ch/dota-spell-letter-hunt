@@ -120,15 +120,16 @@ export class GameScene extends Phaser.Scene {
     const hero = { ...this.world.player, x: 668, y: 440, facing: -Math.PI / 2, state: 'Idle' as const };
     const ally = { ...this.world.ally, x: 759, y: 433, facing: -Math.PI / 2, state: 'Idle' as const };
     this.cinemaActors = [demon, hero, ally];
-    this.ui.innerHTML = `<section class="screen" aria-label="Главное меню">
-      <div class="brand-line"><div class="brand"><span class="brand-mark">⟐</span><span class="eyebrow">АОЕ · ИСТОРИИ ПЕПЛА</span></div><button id="castle-start" class="button primary castle-entry">Исследовать замок →</button></div>
-      <div class="menu-main"><div class="eyebrow">ДВА РОДА. ОДНА ПОСЛЕДНЯЯ КЛЯТВА.</div><h1>НАСЛЕДИЕ<br><span>ПЕЧАТИ</span></h1><div class="rule"></div>
-      <p class="lede">Нас учили ненавидеть друг друга.<br>Теперь лишь доверие удержит тьму.</p>
+    this.ui.innerHTML = `<section class="screen" aria-label="Тестовые режимы">
+      <div class="brand-line"><div class="brand"><span class="brand-mark">⟐</span><span class="eyebrow">ТЕСТОВЫЕ РЕЖИМЫ · НЕ СЮЖЕТ 0.1</span></div><button id="story-menu" class="button primary">Пролог 0.1 →</button><button id="castle-start" class="button ghost castle-entry">Тест двух комнат →</button></div>
+      <div class="menu-main"><div class="eyebrow">ОТДЕЛЬНЫЙ ТЕСТ БОЕВОЙ СИСТЕМЫ</div><h1>НАСЛЕДИЕ<br><span>ПЕЧАТИ</span></h1><div class="rule"></div>
+      <p class="lede">Архивный бой и исследование комнат.<br>Эти режимы не меняют сохранение пролога 0.1.</p>
       <div class="menu-actions"><button id="start" class="button primary">Начать путь <span>→</span></button><button id="controls" class="button ghost">Управление</button><button id="boss-start" class="button ghost">Сразу к печати →</button></div>
       <div class="menu-options"><label>Защита печати<select id="timer"><option value="canonical" ${!this.prefs.demo ? 'selected' : ''}>15:00 · бой с демоном</option><option value="demo" ${this.prefs.demo ? 'selected' : ''}>2:30 · бой с демоном · демо</option></select></label><label>Испытание<select id="difficulty"><option value="story" ${this.prefs.difficulty === 'story' ? 'selected' : ''}>История · мягче</option><option value="normal" ${this.prefs.difficulty === 'normal' ? 'selected' : ''}>Рыцарь · обычное</option><option value="hard" ${this.prefs.difficulty === 'hard' ? 'selected' : ''}>Пепел · сложнее</option></select></label></div><p class="menu-stage-note">Два врага во дворе — обучение. Выбранный таймер и кольцо включатся после входа в печать.</p></div>
       <aside class="chapter-card"><div class="eyebrow">СЕРДЦЕ СВЯТИЛИЩА</div><h3>То, что заперто,<br>помнит наши имена.</h3><p>Пройдите через руины.<br>Откройте кольцо хранителя.<br>Разорвите Кровавый Завет.</p><div class="eyebrow">⟡ ОДИНОЧНАЯ ИСТОРИЯ</div></aside>
       <footer class="menu-footer"><p>TOP-DOWN ACTION · DARK FANTASY<br>ОРИГИНАЛЬНЫЙ 2D-ПРОТОТИП</p><div class="top-tools"><button class="icon-button" id="sound" aria-label="Переключить звук">${this.prefs.muted ? '♪ ×' : '♪'}</button><button class="icon-button" id="settings" aria-label="Громкость">⚙</button><button class="icon-button" id="fullscreen" aria-label="Полный экран">⛶</button></div><p>МЕЧ СВЯЗЫВАЕТ СУДЬБЫ.<br>ВЫБОР РАЗРЫВАЕТ ЦЕПИ.</p></footer>
     </section><div class="portrait-warning">Поверните телефон горизонтально.<br>Так лучше видны арена и сенсорное управление.</div>`;
+    this.click('story-menu', () => this.scene.start('PrologueMenu'));
     this.click('castle-start', () => { resetSession(); this.scene.start('CastleCourtyard', { spawn: 'start' }); });
     this.click('start', () => this.startTraining());
     this.click('boss-start', () => this.beginCinema('intro'));

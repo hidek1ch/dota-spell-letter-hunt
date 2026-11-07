@@ -27,6 +27,16 @@ export interface LocationNpc extends Point {
   height?: number;
 }
 
+/** Collision needs geometry, not the legacy two-room scene identifier union. */
+export interface LocationGeometry {
+  width: number;
+  height: number;
+  spawn: Point;
+  walls: Rect[];
+  props: LocationProp[];
+  npc?: Pick<LocationNpc, 'x' | 'y' | 'width' | 'height'>;
+}
+
 export interface LocationDefinition {
   id: LocationId;
   title: string;
